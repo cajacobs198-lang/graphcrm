@@ -1,19 +1,21 @@
 # GraphCRM local audit
 
-**25 December 2026 · Reviewed application revision `d6508b0`**
+**25 December 2026 · Reviewed application revision `977e1f0`**
 
-**Disposition** — Suitable for a local demonstration with synthetic data. The code has no authentication or tenant isolation. Keep it off the public internet. Publication and open-source licensing remain decisions for the owner.
+**Disposition** — Suitable for a local demonstration with synthetic data. The code has no authentication or tenant isolation. Keep the running service on loopback. The source is available under [Apache 2.0](LICENSE).
 
 ## Verification
 
 | Area | Result | Evidence |
 | --- | --- | --- |
-| Git and publication boundary | Pass | Reviewed tracked source, screenshot, author metadata and local history. No remote or real records included. Gitleaks 8.24.3 reported no secrets. |
+| Git and publication boundary | Pass | Reviewed tracked source, screenshot, author metadata and local history. The initial review preceded remote setup. All demo records are synthetic. Gitleaks 8.24.3 reported no secrets. |
 | Python | Pass | Python 3.14.4 ran 30 offline tests plus one live Neo4j test. All 31 passed. Production imports use the Python standard library and local modules. |
 | Neo4j Community 5.26.34 | Pass | Verified schema creation, repeat import, account ranking, anonymous visits, opt-out, reset and all three example Cypher queries against a disposable local database on Java 21. |
 | Larger graph | Pass | Projected 500 accounts, 1,988 people and 2,476 events. Database and Python account order matched. Replacing the projection with the small demo restored 33 events. |
 | Browser | Pass | Playwright and headless Chrome checked 1440, 1180, 390 and 320 pixel widths in both modes. Inspected the synthetic graph, searched, filtered, queued, withdrew, simulated delivery, added a visit and reset. The browser test observed only local app requests. |
 | Container configuration | Partial | Docker Compose 2.40.3 validated the file, required a password and exposed only the app on loopback. Both image digests were checked against Docker Hub. No Docker engine was available to build or run the containers. |
+
+The original local review preceded publication. The three local commits were reattributed using a GitHub noreply address with identical file trees. Check [GitHub Actions](https://github.com/cajacobs198-lang/graphcrm/actions/workflows/ci.yml) for subsequent container runs.
 
 ## Findings addressed
 

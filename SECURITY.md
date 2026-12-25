@@ -7,8 +7,8 @@
 - Keep private records, identifiers, request captures, licensed exports, vendor code and secrets outside the repository. Generate fixtures from scratch. Review screenshots and Git history before sharing.
 - For a defect report, use synthetic reproduction steps and remove any actual credentials or visitor information. Report sensitive issues privately to the repository owner.
 
-## Publication checklist
+## Maintainer checklist
 
 1. Review the tracked tree and full history, including test fixtures, screenshots and author metadata. If a credential ever entered history, revoke it and clean the history before publication.
 2. Run the offline tests and the opt-in Neo4j test on a dedicated local instance. Confirm that the browser simulation emits no third-party requests.
-3. Select a project license before offering the code as open source. No license or third-party dataset rights are granted by this local prototype.
+3. Preserve the [Apache 2.0 license](LICENSE) and [attribution](NOTICE) when redistributing GraphCRM. Check the separate terms for any added provider, dataset or dependency.

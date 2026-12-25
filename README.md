@@ -1,6 +1,9 @@
 # GraphCRM
 
-Explore a synthetic B2B account graph. See which signals drive an account's intent score, where a contact link came from, and what happens when someone withdraws email permission after a follow-up is queued.
+[![CI](https://github.com/cajacobs198-lang/graphcrm/actions/workflows/ci.yml/badge.svg)](https://github.com/cajacobs198-lang/graphcrm/actions/workflows/ci.yml)
+[Apache 2.0](LICENSE) · [Contributing](CONTRIBUTING.md) · [Releases](https://github.com/cajacobs198-lang/graphcrm/releases)
+
+GraphCRM is a local, open-source CRM demo built with Python and optional Neo4j. Explore a synthetic B2B account graph. See which signals drive an account's intent score, where a contact link came from, and what happens when someone withdraws email permission after a follow-up is queued.
 
 ![The GraphCRM account explorer with a synthetic buying team and an account intent score](docs/explorer.png)
 
@@ -77,3 +80,9 @@ For optional UI checks, use a development environment with Node.js, the `playwri
 This is a single-user local reference app with a mock identity provider and simulated delivery. It has no live tracking pixel, ad network, external AI provider, real customer records, commercial identification data or sending integration. It has no user authentication or tenant isolation. Keep it on loopback. Review the [security and publication notes](SECURITY.md) before sharing or adapting it.
 
 See the [local audit](AUDIT.md) for verified checks, fixes and remaining limits.
+
+## Contributing and licensing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development checks and guidance on submitting changes. CI runs offline tests on Python 3.11 and 3.14, checks JavaScript syntax and tests a disposable Neo4j instance with Docker Compose.
+
+GraphCRM is licensed under the [Apache License, Version 2.0](LICENSE). See [NOTICE](NOTICE) for attribution. The optional Neo4j Community server is a separate dependency with [its own license](https://neo4j.com/faq/). This repository contains only synthetic fixtures and a mock provider.
