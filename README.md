@@ -3,7 +3,11 @@
 [![CI](https://github.com/cajacobs198-lang/graphcrm/actions/workflows/ci.yml/badge.svg)](https://github.com/cajacobs198-lang/graphcrm/actions/workflows/ci.yml)
 [Apache 2.0](LICENSE) · [Contributing](CONTRIBUTING.md) · [Releases](https://github.com/cajacobs198-lang/graphcrm/releases)
 
-GraphCRM is a local, open-source CRM demo built with Python and optional Neo4j. Explore a synthetic B2B account graph. See which signals drive an account's intent score, where a contact link came from, and what happens when someone withdraws email permission after a follow-up is queued.
+**Someone at Northstar Labs visited the pricing page. Should a rep email Sam Ortega?**
+
+The visit raises Northstar’s intent score from 80 to 87. Sam is a contact suggested by a data provider. The visit was anonymous, so it adds no evidence that Sam visited or asked for a demo. His record stays in review.
+
+[Try the two-minute walkthrough](#try-it-in-two-minutes) to add the visit and withdraw permission for a queued follow-up. GraphCRM runs locally in Python with fictional accounts and optional Neo4j. It never sends email.
 
 ![The GraphCRM account explorer with a synthetic buying team and an account intent score](docs/explorer.png)
 
