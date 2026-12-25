@@ -39,7 +39,23 @@ const assert = require('node:assert/strict');
     assert.equal(await page.locator('[data-action]').count(),0);
     await page.setViewportSize({width:1440,height:880});
     await click('[data-node="northstar-p1"]');
-    await click('[data-action="queue"]');
+    // Pause one response to verify that a second write cannot be lost.
+    let release;
+    const pending = new Promise(resolve => { release = resolve; });
+    await page.route(origin+'/api/action', async route => {
+      await pending;
+      await route.continue();
+    }, {times: 1});
+    try {
+      await click('[data-action="queue"]');
+      await check('#saving');
+      for (const selector of ['#visit', '#reset', '[data-action="withdraw"]']) {
+        assert(await page.locator(selector).isDisabled());
+      }
+      await click('[data-node="score"]');
+      await click('[data-node="northstar-p1"]');
+      assert(await page.locator('[data-action="withdraw"]').isDisabled());
+    } finally { release(); }
     await check('[data-action="simulate"]');
     await click('[data-action="withdraw"]');
     await check('#inspector :text("Blocked")');

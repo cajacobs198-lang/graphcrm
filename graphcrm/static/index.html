@@ -18,12 +18,12 @@
     </div>
     <span class="crumb">Account explorer</span>
     <span id="backend" class="status"></span>
-    <button class="subtle" id="reset"><span data-icon="reset"></span>Reset demo</button>
+    <button class="subtle" id="reset" disabled><span data-icon="reset"></span>Reset demo</button>
   </header>
   <main>
     <nav aria-label="Account explorer">
       <div class="sidebar-head">
-        <h2>Accounts <span id="total"></span></h2>
+        <h2>Accounts <span id="total"></span><span class="mobile-info">Synthetic demo</span></h2>
         <label class="search"><span data-icon="search"></span>
           <input id="search" type="search" placeholder="Search accounts" aria-label="Search accounts">
         </label>
@@ -43,7 +43,7 @@
     <section class="workspace" aria-label="Selected account">
       <div class="heading">
         <div><div class="headline"><h1 id="name">Loading…</h1><span class="tag" id="stage"></span></div><p id="company"></p></div>
-        <button class="subtle" id="visit"><span data-icon="add"></span>Add pricing visit</button>
+        <button class="subtle" id="visit" disabled><span data-icon="add"></span>Add pricing visit</button>
       </div>
       <div class="tools">
         <div class="switch">
@@ -57,6 +57,7 @@
     </section>
     <aside id="inspector" aria-label="Details"></aside>
   </main>
+  <div id="saving" role="status" hidden>Saving…</div>
   <div id="notice" role="status" hidden></div>
   <dialog id="confirm">
     <h2>Reset this workspace?</h2>

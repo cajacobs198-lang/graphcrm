@@ -1,11 +1,7 @@
-*
-!graphcrm/
+**
 !graphcrm/*.py
-!graphcrm/static/
-!graphcrm/static/*.html
-!graphcrm/static/*.css
-!graphcrm/static/*.js
-!graph/
+!graphcrm/static/index.html
+!graphcrm/static/app.js
+!graphcrm/static/style.css
 !graph/*.cypher
 !graph/ontology.json
-**/__pycache__

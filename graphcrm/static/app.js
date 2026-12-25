@@ -166,6 +166,16 @@ function inspector(a) {
     <div class="section"><h3>Recent activity</h3>${activity(a, a.events.slice(0,5), true)}</div>`;
 }
 
+// An in-flight save owns the current revision. Navigation stays available.
+function syncControls() {
+  const atLimit = current().events.length >= state.event_limit;
+  $("visit").disabled = busy || atLimit;
+  $("visit").title = atLimit ? "Reset the demo to add more events" : "Simulate an anonymous visit";
+  $("reset").disabled = busy;
+  $("inspector").querySelectorAll("[data-action]").forEach(el => { el.disabled = busy; });
+  $("saving").hidden = !busy;
+}
+
 function render() {
   if (!state) return;
   const a = current();
@@ -173,8 +183,6 @@ function render() {
   $("name").textContent = a.name;
   $("stage").textContent = a.stage;
   $("company").textContent = `${a.industry}  ·  Owner ${a.owner}`;
-  $("visit").disabled = a.events.length >= state.event_limit;
-  $("visit").title = $("visit").disabled ? "Reset the demo to add more events" : "Simulate an anonymous visit";
   $("count").textContent = `${a.people.length} contacts · ${a.events.length} events`;
   listAccounts();
   $("map").setAttribute("aria-pressed", !historyOpen);
@@ -183,6 +191,7 @@ function render() {
   $("surface").classList.toggle("grid", !historyOpen);
   $("surface").innerHTML = historyOpen ? `<div class="history">${activity(a, a.events, true)}</div>` : diagram(a);
   $("inspector").innerHTML = inspector(a);
+  syncControls();
 }
 
 function selectAccount(id) {
@@ -202,6 +211,7 @@ async function load() {
 async function change(action) {
   if (!state || busy) return;
   busy = true;
+  syncControls();
   const messages = {
     reset: "Demo restored.", visit: "Added an anonymous pricing visit.",
     withdraw: "Permission withdrawn. Follow-up blocked.",
@@ -223,7 +233,7 @@ async function change(action) {
     } else render();
     notice(messages[action.type]);
   } catch (err) { notice(err.message || "Please reload the demo."); }
-  finally { busy = false; }
+  finally { busy = false; syncControls(); }
 }
 
 $("accounts").addEventListener("click", e => {
@@ -251,6 +261,7 @@ function selectNode(e) {
   focus = target.dataset.node;
   $("inspector").scrollTop = 0;
   $("inspector").innerHTML = inspector(current());
+  syncControls();
   $("surface").querySelectorAll("[data-node]").forEach(node => {
     node.setAttribute("aria-pressed", node === target);
     node.classList.toggle("selected", node === target);

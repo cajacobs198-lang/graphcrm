@@ -47,6 +47,7 @@ h3,.list-head {font-size:11px;text-transform:uppercase;letter-spacing:1.2px;colo
 .label strong {font-size:13px;font-weight:620;letter-spacing:-.15px}
 .label small {font-weight:400;font-size:12px;color:var(--muted);margin-top:2px}
 .score {margin-left:auto;font-variant-numeric:tabular-nums;font-weight:680;font-size:13px}
+.mobile-info {display:none}
 .foot,.empty {padding:16px 18px;color:var(--muted);font-size:12px}
 .foot {border-top:1px solid var(--line)}
 .workspace {display:flex;flex-direction:column;min-height:0;min-width:0}
@@ -95,6 +96,7 @@ p,#count {font-size:13px;color:var(--muted);line-height:1.6}
 .history {padding:8px 25px 28px}
 .history .activity {border-bottom:1px solid var(--line);margin:0;padding:16px 0}
 .history .tag {margin-left:auto}
+#saving {position:fixed;z-index:11;top:6px;left:50%;transform:translateX(-50%);border-radius:8px;background:var(--ink);color:white;padding:7px 12px}
 #notice {position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#173e36;color:white;border-radius:10px;padding:12px 18px;max-width:95%;min-width:min(300px,90%);box-shadow:0 5px 20px #173e3622;text-align:center;z-index:10}
 dialog {max-width:min(400px,90%);padding:24px;color:var(--ink);border:none;border-radius:15px}
 dialog p {margin:14px 0 22px}
@@ -118,6 +120,7 @@ form {gap:8px;justify-content:flex-end}
   .top {padding:0 15px;gap:10px;height:60px}
   .brand {font-size:19px}
   .crumb,.foot,.list-head {display:none}
+  .mobile-info {display:inline;float:right;letter-spacing:normal}
   main {display:block}
   nav {position:static;height:auto;border:0;border-bottom:1px solid var(--line)}
   .sidebar-head {display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px}

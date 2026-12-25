@@ -21,7 +21,7 @@ The default workspace contains 8 accounts, 20 contacts and 33 events. The 500-ac
 1. Select **Northstar Labs**. Its intent score starts at 80. Select the center node to see the calculation.
 2. Choose **Add pricing visit**. The score rises to 87. Select **Pricing** to see that the new event has no person attached. Compare the event timeline in **Activity**.
 3. Select **Sam Ortega**. The dashed link comes from a mock provider. The account score cannot turn that suggestion into a verified person or authorize follow-up.
-4. Select **Mira Patel**, then **Queue follow-up** and **Withdraw permission**. The queue is canceled. Reset the demo and try **Simulate delivery** instead. No email is sent in either case.
+4. Select **Mira Patel**, then **Queue follow-up** and **Withdraw permission**. The queue is canceled. Reset the demo, queue the request again and choose **Simulate delivery**. No email is sent in either case.
 5. Use the account filter to find buying teams with multiple engaged contacts, inferred contacts, anonymous pricing visits or queued follow-ups. The filter changes the list and keeps the current graph open for inspection.
 
 ## Use Neo4j
@@ -34,7 +34,7 @@ docker compose up --build -d
 docker compose logs -f app
 ```
 
-Open the same [local address](http://127.0.0.1:8080) after the app announces it is ready. Initial startup can take a minute. Press Ctrl+C to stop following logs. To remove the demo containers and their disposable volumes, run `docker compose down -v` from this repository.
+Open the same [local address](http://127.0.0.1:8080) after the app announces it is ready. Initial startup can take a minute. Press Ctrl+C to stop following logs. Both images are pinned by digest. Review new upstream patches when updating the pins. To remove the demo containers and their disposable volumes, run `docker compose down -v` from this repository.
 
 **Existing local Neo4j** is also supported. Use a dedicated, disposable Neo4j 5.26 instance and its `neo4j` user. Supply its password via `NEO4J_PASSWORD`. Set `NEO4J_HTTP_URL` if it differs from `http://127.0.0.1:7474`.
 
