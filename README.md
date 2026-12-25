@@ -75,3 +75,5 @@ For optional UI checks, use a development environment with Node.js, the `playwri
 ## Scope
 
 This is a single-user local reference app with a mock identity provider and simulated delivery. It has no live tracking pixel, ad network, external AI provider, real customer records, commercial identification data or sending integration. It has no user authentication or tenant isolation. Keep it on loopback. Review the [security and publication notes](SECURITY.md) before sharing or adapting it.
+
+See the [local audit](AUDIT.md) for verified checks, fixes and remaining limits.
