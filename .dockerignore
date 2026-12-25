@@ -1,0 +1,11 @@
+*
+!graphcrm/
+!graphcrm/*.py
+!graphcrm/static/
+!graphcrm/static/*.html
+!graphcrm/static/*.css
+!graphcrm/static/*.js
+!graph/
+!graph/*.cypher
+!graph/ontology.json
+**/__pycache__

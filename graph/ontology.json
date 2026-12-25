@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "scope": "graphcrm-local-v1",
+  "nodes": {
+    "Account": ["id", "name", "industry", "score", "stage", "owner"],
+    "Person": ["id", "name", "title", "permission", "requested"],
+    "Event": ["id", "kind", "at", "source"]
+  },
+  "relationships": {
+    "ASSOCIATED_WITH": {
+      "from": "Person",
+      "to": "Account",
+      "properties": ["status", "source", "confidence"],
+      "status": ["verified", "inferred"]
+    },
+    "OBSERVED_AT": {"from": "Event", "to": "Account"},
+    "PERFORMED": {"from": "Person", "to": "Event", "requires": "verified"}
+  },
+  "permission": ["granted", "unknown", "withdrawn"],
+  "intent": {
+    "activity": {"pricing": 7, "security": 12, "docs": 5, "demo": 24, "webinar": 9},
+    "distinct_verified_actor": 8,
+    "cap": 100
+  }
+}

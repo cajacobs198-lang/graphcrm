@@ -1,0 +1,23 @@
+services:
+  neo4j:
+    image: neo4j:5.26.34-community
+    environment:
+      NEO4J_AUTH: "neo4j/${NEO4J_PASSWORD:?Set a demo password first}"
+      NEO4J_server_memory_heap_initial__size: 256m
+      NEO4J_server_memory_heap_max__size: 512m
+      NEO4J_server_memory_pagecache_size: 128m
+      NEO4J_dbms_usage__report_enabled: "false"
+    networks: [demo]
+  app:
+    build: .
+    environment:
+      NEO4J_HTTP_URL: http://neo4j:7474
+      NEO4J_PASSWORD: "${NEO4J_PASSWORD:?Set a demo password first}"
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on: [neo4j]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [demo]
+networks:
+  demo: {}

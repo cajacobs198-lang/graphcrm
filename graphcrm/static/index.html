@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GraphCRM · Account explorer</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <rect width="34" height="34" rx="10" fill="#123f38"/>
+        <path d="M10 21 17 9 24 21Z" fill="none" stroke="#b4f9d1" stroke-width="2.3"/>
+        <g fill="#b4f9d1"><circle cx="10" cy="22" r="3.6"/><circle cx="17" cy="10" r="3.6"/><circle cx="24" cy="22" r="3.6"/></g>
+      </svg>GraphCRM
+    </div>
+    <span class="crumb">Account explorer</span>
+    <span id="backend" class="status"></span>
+    <button class="subtle" id="reset"><span data-icon="reset"></span>Reset demo</button>
+  </header>
+  <main>
+    <nav aria-label="Account explorer">
+      <div class="sidebar-head">
+        <h2>Accounts <span id="total"></span></h2>
+        <label class="search"><span data-icon="search"></span>
+          <input id="search" type="search" placeholder="Search accounts" aria-label="Search accounts">
+        </label>
+        <select id="preset" aria-label="Filter accounts">
+          <option value="all">All accounts</option>
+          <option value="active">Multiple engaged contacts</option>
+          <option value="pricing">Anonymous pricing visit</option>
+          <option value="review">Inferred contacts</option>
+          <option value="ready">Eligible for follow-up</option>
+          <option value="queued">Queued follow-up</option>
+        </select>
+      </div>
+      <div class="list-head">By intent <span>Score ↓</span></div>
+      <div id="accounts"></div>
+      <div class="foot">Synthetic data · Local simulation</div>
+    </nav>
+    <section class="workspace" aria-label="Selected account">
+      <div class="heading">
+        <div><div class="headline"><h1 id="name">Loading…</h1><span class="tag" id="stage"></span></div><p id="company"></p></div>
+        <button class="subtle" id="visit"><span data-icon="add"></span>Add pricing visit</button>
+      </div>
+      <div class="tools">
+        <div class="switch">
+          <button aria-pressed="true" id="map"><span data-icon="graph"></span>Graph</button>
+          <button aria-pressed="false" id="log"><span data-icon="clock"></span>Activity</button>
+        </div>
+        <span id="count"></span>
+      </div>
+      <div id="surface"></div>
+      <div class="legend" id="legend"><span>Observed activity</span><span>Verified contact</span><span>Inferred link</span></div>
+    </section>
+    <aside id="inspector" aria-label="Details"></aside>
+  </main>
+  <div id="notice" role="status" hidden></div>
+  <dialog id="confirm">
+    <h2>Reset this workspace?</h2>
+    <p>This restores the synthetic accounts and clears your simulated visits, follow-ups and permission changes for all open tabs.</p>
+    <form method="dialog"><button class="subtle" value="cancel">Cancel</button><button class="primary" value="ok">Reset demo</button></form>
+  </dialog>
+  <noscript>Enable JavaScript to explore the local graph.</noscript>
+</body>
+</html>
