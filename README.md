@@ -1,7 +1,36 @@
-# GraphCRM
+# GraphCRM · Work in progress
 
 [![CI](https://github.com/cajacobs198-lang/graphcrm/actions/workflows/ci.yml/badge.svg)](https://github.com/cajacobs198-lang/graphcrm/actions/workflows/ci.yml)
 [Apache 2.0](LICENSE) · [Contributing](CONTRIBUTING.md) · [Releases](https://github.com/cajacobs198-lang/graphcrm/releases)
+
+GraphCRM is a local experiment in managing accounts and relationships. Try the original account explorer or the new [JSON-LD relationship workspace](docs/relationships.md). Both demos use fictional records and run without API keys.
+
+## Try the referral pipeline
+
+```sh
+python3 -m graphcrm --relationships
+```
+
+Open [127.0.0.1:8080](http://127.0.0.1:8080). Select **Tess Kim** to see a potential introduction through **Rory Lane**. Record an introduction request and compare Tess’s sales stage. Then open **Sent to review** to see why Ari appears there and a draft recipient does not. This demo resets on restart.
+
+```mermaid
+flowchart LR
+    S[Local profile and activity exports] --> J[JSON-LD in JSON Lines]
+    J --> W[GraphCRM workspace]
+    B[Network board snapshot] -->|ID + profile match| W
+    W --> R[Referral partners]
+    W --> A[Sales]
+    R -->|Optional updates| L[Local event logs]
+    A -->|Optional updates| L
+    L -->|Replay| W
+    W -->|Optional projection| G[Neo4j]
+```
+
+**Implemented in this draft** · Offline JSONL loading, board matching, separate referral and sales stages, sent activity review, local event replay and a scoped Neo4j projection.
+
+**Still planned** · Live source connectors, two-way board synchronization with conflict review, and revenue attribution. The [architecture guide](docs/relationships.md) covers the file contract, examples and boundaries.
+
+## Account explorer
 
 **Someone at Northstar Labs visited the pricing page. Should a rep email Sam Ortega?**
 
@@ -21,7 +50,7 @@ python3 -m graphcrm
 
 Open [127.0.0.1:8080](http://127.0.0.1:8080). Use `--port 8090` to select another port or `--accounts 500` for a larger fixture. Stop the server with Ctrl+C.
 
-The default workspace contains 8 accounts, 20 contacts and 33 events. The 500-account preset includes 1,988 fictional contacts. All tabs share one in-memory session. Restarting the app or choosing **Reset demo** restores the fixtures. Use only synthetic data.
+The default account workspace contains 8 accounts, 20 contacts and 33 events. The 500-account preset includes 1,988 fictional contacts. All tabs share one in-memory session. Restarting the app or choosing **Reset demo** restores the fixtures. Use only synthetic data.
 
 ## Try it in two minutes
 
@@ -81,7 +110,7 @@ For optional UI checks, use a development environment with Node.js, the `playwri
 
 ## Scope
 
-This is a single-user local reference app with a mock identity provider and simulated delivery. It has no live tracking pixel, ad network, external AI provider, real customer records, commercial identification data or sending integration. It has no user authentication or tenant isolation. Keep it on loopback. Review the [security and publication notes](SECURITY.md) before sharing or adapting it.
+This is a single-user local reference app with a mock identity provider and simulated delivery. The repository ships fictional records. There is no live tracking pixel, external AI provider, vendor connection or sending integration. It has no user authentication or tenant isolation. Keep it on loopback. Review the [security and publication notes](SECURITY.md) before sharing or adapting it.
 
 See the [local audit](AUDIT.md) for verified checks, fixes and remaining limits.
 

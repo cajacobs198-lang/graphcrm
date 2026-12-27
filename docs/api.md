@@ -38,3 +38,9 @@ The server rejects invalid actions with HTTP 400, foreign origins with 403, stal
 ## Extending the demo
 
 Implement `IdentityProvider.suggest(account_id)` in Python and pass your provider to `model.snapshot(provider)` in a test. Return a fictional `Candidate` or `None`. The provider supplies a name, title, source and confidence only. The model assigns the inferred status. Permission and actor links remain separate. See [the provider test](../tests/test_model.py).
+
+## Relationship mode
+
+With `--relationships` or `--jsonl DIR`, the same two endpoints expose the
+[relationship state and stage action](relationships.md#stage-updates).
+The account demo actions above belong only to the default mode.

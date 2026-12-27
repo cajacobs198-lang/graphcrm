@@ -127,3 +127,26 @@ def sync(snapshot: dict) -> dict:
         "events": sum(row[2] for row in rows),
         "ranking": [row[0] for row in rows],
     }
+
+
+def sync_network(people):
+    """Atomically replace only the separate relationship projection."""
+    if not people:
+        raise ValueError("Cannot project an empty network.")
+    scope = SCHEMA["network"]["scope"]
+    rows = []
+    for person in people:
+        row = {k: person[k] for k in ("id", "degree", "blocked", "review", "knows")}
+        row["employers"] = [person["org"]] if person["org"] else []
+        row["tracks"] = [{"kind": lane, "id": person[lane]["id"], "stage": person[lane]["stage"]}
+                         for lane in SCHEMA["network"]["stages"] if person[lane]]
+        rows.append(row)
+    # Never detach unrelated edges. A foreign relationship aborts the transaction.
+    result = _commit(
+        ("""MATCH (:GraphCRMNetwork {scope:$scope})-[r:KNOWS|WORKS_FOR|HAS_TRACK]->
+            (:GraphCRMNetwork {scope:$scope}) WHERE r.scope=$scope DELETE r""", {"scope": scope}),
+        ("MATCH (n:GraphCRMNetwork {scope:$scope}) DELETE n", {"scope": scope}),
+        ((GRAPH / "network.cypher").read_text(encoding="utf-8"), {"scope": scope, "people": rows}),
+    )
+    if result != [[len(rows)]]:
+        raise Neo4jError("Unexpected relationship count.")

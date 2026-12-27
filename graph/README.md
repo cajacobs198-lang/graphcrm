@@ -81,3 +81,10 @@ RETURN a.name AS account, p.name AS candidate, link.source AS source,
        link.confidence AS confidence
 ORDER BY confidence DESC
 ```
+
+## Relationship workspace (work in progress)
+
+The separate [network projection](network.cypher) uses the `GraphCRMNetwork`
+label and the scope defined under `network` in [the ontology](ontology.json).
+It leaves the account demo alone. See the [relationship guide](../docs/relationships.md)
+for a query that follows an explicit introduction path.

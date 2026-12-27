@@ -5,6 +5,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from .neo4j import Neo4jError
+from .network import Network
 from .workspace import Conflict
 
 STATIC = Path(__file__).with_name("static")
@@ -12,6 +13,11 @@ ROUTES = {
     "/": ("index.html", "text/html"),
     "/app.js": ("app.js", "text/javascript"),
     "/style.css": ("style.css", "text/css"),
+}
+NETWORK_ROUTES = {
+    "/": ("network.html", "text/html"),
+    "/network.js": ("network.js", "text/javascript"),
+    "/network.css": ("network.css", "text/css"),
 }
 MAX_BODY = 1024
 
@@ -59,8 +65,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self._allowed():
             return
-        if self.path in ROUTES:
-            filename, mime = ROUTES[self.path]
+        routes = NETWORK_ROUTES if isinstance(self.server.workspace, Network) else ROUTES
+        if self.path in routes:
+            filename, mime = routes[self.path]
             self._respond(200, (STATIC / filename).read_bytes(), mime)
         elif self.path == "/api/state":
             self._respond(200, self.server.workspace.read())
@@ -80,7 +87,7 @@ class Handler(BaseHTTPRequestHandler):
                 or not sizes[0].isascii() or not sizes[0].isdigit() or len(sizes[0]) > 5):
             return self._respond(400, {"error": "Invalid request length."})
         size = int(sizes[0])
-        if size > MAX_BODY:
+        if size > (8192 if isinstance(self.server.workspace, Network) else MAX_BODY):
             return self._respond(413, {"error": "Action too large."})
         try:
             payload = self.rfile.read(size)
@@ -94,6 +101,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._respond(400, {"error": "Invalid action for the current state."})
         except Conflict as error:
             return self._respond(409, {"error": str(error)})
+        except OSError:
+            return self._respond(503, {"error": "Check local files and restart before retrying."})
         except Neo4jError:
             return self._respond(503, {"error": "Graph sync failed. Check Neo4j and retry."})
         self._respond(200, state)

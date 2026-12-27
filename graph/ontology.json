@@ -21,5 +21,14 @@
     "activity": {"pricing": 7, "security": 12, "docs": 5, "demo": 24, "webinar": 9},
     "distinct_verified_actor": 8,
     "cap": 100
+  },
+  "network": {
+    "scope": "graphcrm-network-v1",
+    "nodes": ["Contact", "Employer", "Track"],
+    "relationships": ["KNOWS", "WORKS_FOR", "HAS_TRACK"],
+    "stages": {
+      "sales": ["New", "Unreviewed", "Qualified", "Contacted", "Replied", "Discovery", "Proposal", "Won", "Lost", "Nurture", "Hold", "DoNotContact"],
+      "referral": ["Identified", "Verify", "Verified", "Introduction requested", "Connected", "Partnership discussion", "Active partner", "Referral received", "Revenue generated", "Ready", "Wait", "Backup", "Contacted", "Replied", "Exploring", "Partner", "Referred", "Paused", "Closed", "DoNotContact"]
+    }
   }
 }

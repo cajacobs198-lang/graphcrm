@@ -34,3 +34,19 @@ class IntegrationTest(unittest.TestCase):
         guide = Path(__file__).resolve().parents[1] / "graph" / "README.md"
         for query in re.findall(r'```cypher\n(.*?)```', guide.read_text(), re.S):
             self.assertTrue(self.query(query))
+
+    def test_separate_relationship_projection(self):
+        from graphcrm.network import Network
+        from graphcrm.ontology import SCHEMA
+
+        neo4j.sync(model.snapshot())
+        before = neo4j.ranking()
+        people = Network(graph=True).read()["people"]
+        neo4j.sync_network(people)
+        rows = neo4j._commit(("""
+            MATCH (p:GraphCRMNetwork:Contact {scope:$scope})-[:KNOWS]->(q:GraphCRMNetwork:Contact)
+            MATCH (p)-[:HAS_TRACK]->(t:GraphCRMNetwork:Track {lane:'referral'})
+            RETURN q.degree, t.stage
+        """, {"scope": SCHEMA["network"]["scope"]}))
+        self.assertEqual(rows, [["1st", "Verified"]])
+        self.assertEqual(neo4j.ranking(), before)
