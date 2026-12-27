@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GraphCRM · Relationships</title>
+  <link rel="stylesheet" href="/network.css">
+  <script defer src="/network.js"></script>
+</head>
+<body>
+  <header><div class="brand">
+    <svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true">
+      <rect width="34" height="34" rx="10" fill="#123f38"/>
+      <path d="M10 21 17 9 24 21Z" fill="none" stroke="#b4f9d1" stroke-width="2.3"/>
+      <g fill="#b4f9d1"><circle cx="10" cy="22" r="3.6"/><circle cx="17" cy="10" r="3.6"/><circle cx="24" cy="21" r="3.6"/></g>
+    </svg>GraphCRM</div><span class="tag">Work in progress</span><span id="mode"></span>
+  </header>
+  <main>
+    <h1>Relationships</h1>
+    <p>Review introductions and track referrals separately from sales. No messages are sent here.</p>
+    <nav aria-label="Work queues">
+      <button data-view="referral">Referral partners <b></b></button>
+      <button data-view="sales">Sales <b></b></button>
+      <button data-view="review">Sent to review <b></b></button>
+      <button data-view="all">All people <b></b></button>
+    </nav>
+    <div class="filters">
+      <input type="search" aria-label="Find a contact" placeholder="Search name, role or company" id="query">
+      <select id="degree" aria-label="Connection degree">
+        <option value="">All degrees</option><option>1st</option><option>2nd</option><option>3rd+</option>
+      </select>
+      <select id="category" aria-label="Category"></select>
+      <select id="stage" aria-label="Filter by stage"></select>
+    </div>
+    <div id="status" role="status"></div>
+    <div class="board">
+      <section aria-label="Contacts"><div class="bar"><strong id="count">Loading…</strong><span>Stage</span></div>
+        <div id="list"></div></section>
+      <article aria-label="Contact details" id="detail"></article>
+    </div>
+    <template id="editor">
+      <form>
+        <h3>Record an update</h3>
+        <label>New stage<select name="stage"></select></label>
+        <label>Note<input name="note" required maxlength="300" placeholder="What changed?"></label>
+        <label>Next step<input name="next" maxlength="200"></label>
+        <label>Due date<input name="due" type="date"></label>
+        <button class="primary">Save update</button>
+      </form>
+    </template>
+  </main>
+</body>
+</html>

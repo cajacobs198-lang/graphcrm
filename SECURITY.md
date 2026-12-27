@@ -12,3 +12,14 @@
 1. Review the tracked tree and full history, including test fixtures, screenshots and author metadata. If a credential ever entered history, revoke it and clean the history before publication.
 2. Run the offline tests and the opt-in Neo4j test on a dedicated local instance. Confirm that the browser simulation emits no third-party requests.
 3. Preserve the [Apache 2.0 license](LICENSE) and [attribution](NOTICE) when redistributing GraphCRM. Check the separate terms for any added provider, dataset or dependency.
+
+## Experimental relationship mode
+
+Use fictional data. A local JSONL workspace exposes selected profile, activity
+and free-text fields to every process that can reach its port. Keep input
+directories outside version control. Do not share browser archives or local
+exports in issues. No remote JSON-LD context is resolved. The server never
+accepts uploads or file paths from a client. Use only trusted local files
+and a single writer. Keep `--write-events` off during review. The optional
+Neo4j projection contains identifiers and relationships and should be
+treated as sensitive even though it omits names and notes.

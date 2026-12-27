@@ -18,3 +18,7 @@ data/
 exports/
 backups/
 node_modules/
+*.har
+*.jsonld
+pipeline.json
+imports/

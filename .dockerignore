@@ -5,3 +5,6 @@
 !graphcrm/static/style.css
 !graph/*.cypher
 !graph/ontology.json
+!graphcrm/static/network.html
+!graphcrm/static/network.css
+!graphcrm/static/network.js
