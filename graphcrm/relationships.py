@@ -63,6 +63,13 @@ def profile(url):
     return ""
 
 
+def board_id(value):
+    """Board exports may use numeric IDs. Compare them as text."""
+    if isinstance(value, int) and not isinstance(value, bool):
+        return str(value)
+    return text(value).strip()
+
+
 def match_board(people, accounts):
     """Keep external stages separate. Never match on a name or invent a CRM ID."""
     by_id = {}
@@ -70,10 +77,10 @@ def match_board(people, accounts):
     for account in accounts:
         if account.get("board") != "gtm" or account.get("type") != "Network":
             continue
-        key = text(account.get("id"))
-        if key in by_id:
+        account = {**account, "id": board_id(account.get("id"))}
+        if account["id"] in by_id:
             raise ValueError("Duplicate board ID.")
-        by_id[key] = account
+        by_id[account["id"]] = account
         url = profile(account.get("source"))
         if url:
             by_url[url].append(account)
@@ -81,6 +88,7 @@ def match_board(people, accounts):
     seen_keys, seen_profiles = set(), set()
     for person in people.values():
         key = person.get("crm:crm_id")
+        key = board_id(key) if key not in (None, "") else ""
         url = profile(person.get("url"))
         if (key and key in seen_keys) or (url and url in seen_profiles):
             raise ValueError("Ambiguous contact identity.")
@@ -89,16 +97,23 @@ def match_board(people, accounts):
         matches = by_url.get(url, [])
         if len(matches) > 1:
             raise ValueError("Ambiguous LinkedIn match.")
-        if key and key in by_id and (not matches or matches[0]["id"] != key):
-            raise ValueError("Board ID and profile disagree.")
-        if not matches:
+        if key and key in by_id:
+            account = by_id[key]
+            # An ID match stands alone only when one side has no profile link.
+            if (matches and matches[0]["id"] != key) or (
+                    person.get("url") and account.get("source") and profile(account["source"]) != url):
+                raise ValueError("Board ID and profile disagree.")
+            method = "ID + URL" if matches else "ID"
+        elif matches:
+            account, method = matches[0], "URL"
+            if key:
+                raise ValueError("Conflicting board identity.")
+        else:
             continue
-        account = matches[0]
-        if (key and account["id"] != key) or account["id"] in claimed:
+        if account["id"] in claimed:
             raise ValueError("Conflicting board identity.")
         claimed.add(account["id"])
-        yield ref(person), {"id": account["id"], "stage": account["stage"],
-                            "match": "ID + URL" if key else "URL",
+        yield ref(person), {"id": account["id"], "stage": account["stage"], "match": method,
                             "archived": bool(account.get("archived"))}
 
 

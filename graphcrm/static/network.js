@@ -136,7 +136,17 @@ async function load(action) {
       body: JSON.stringify({revision: state.revision, action})
     } : {});
     const data = await response.json();
-    if (!response.ok) return notice(data.error, true);
+    if (!response.ok) {
+      // A stale revision would fail every retry. Show the saved state instead.
+      if (action && response.status === 409) {
+        const fresh = await fetch("/api/state");
+        if (fresh.ok) {
+          state = await fresh.json();
+          render(true);
+        }
+      }
+      return notice(data.error, true);
+    }
     state = data;
     notice(action ? "Update saved · " + state.backend : "");
     if (!action && !data.people.some(p => p.referral)) view = "all";
