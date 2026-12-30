@@ -63,6 +63,19 @@ class NetworkTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             project(self.nodes, [account, dict(account, id="y")])
 
+    def test_board_id_matches_without_profile_and_accepts_numbers(self):
+        account = dict(board="gtm", type="Network", id=7, stage="Contacted")
+        self.nodes[1]["crm:crm_id"] = "7"
+        board = project(self.nodes, [account])[0]["board"]
+        self.assertEqual((board["id"], board["match"], board["stage"]), ("7", "ID", "Contacted"))
+        self.nodes[1]["url"] = "https://www.linkedin.com/in/fictional-example/"
+        self.assertEqual(project(self.nodes, [account])[0]["board"]["match"], "ID")
+        with self.assertRaisesRegex(ValueError, "disagree"):
+            project(self.nodes, [dict(account, source="https://www.linkedin.com/in/someone-else/")])
+        for bad in (True, None, " ", 1.5):
+            with self.assertRaises(ValueError):
+                project(self.nodes, [dict(account, id=bad)])
+
     def test_checked_mail_review_and_suppressions(self):
         msg = next(n for n in self.nodes if n.get("crm:mailStatus") == "Sent")
         msg["crm:mailStatus"] = "Scheduled"

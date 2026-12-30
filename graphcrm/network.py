@@ -103,7 +103,7 @@ class Network:
             if type(revision) is not int or not isinstance(action, dict) or not self.state["editable"]:
                 raise ValueError
             if revision != self.state["revision"]:
-                raise Conflict("Another tab saved first. Refresh and review.")
+                raise Conflict("Another tab saved first. Review the latest state and try again.")
             person = next((p for p in self.state["people"] if p["id"] == action.get("id")), None)
             if person is None:
                 raise ValueError

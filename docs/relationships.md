@@ -48,7 +48,7 @@ Only records in the supported vocabulary contribute to the view. Unscreened sear
 
 ## Matching an existing board
 
-Add `--pipeline /path/to/pipeline.json` to the file command to read a local snapshot with an `accounts` array. Only rows with `board` equal to `gtm` and `type` equal to `Network` participate. The importer checks `crm:crm_id` against `id` and compares the LinkedIn path in `url` with `source`. A unique normalized URL can match a contact without a board ID. A shared name alone cannot. Unmatched contacts stay in the workspace.
+Add `--pipeline /path/to/pipeline.json` to the file command to read a local snapshot with an `accounts` array. Only rows with `board` equal to `gtm` and `type` equal to `Network` participate. The importer checks `crm:crm_id` against `id`, comparing text and numeric IDs as text, and compares the LinkedIn path in `url` with `source`. An ID match stands alone when either side has no profile link. If both have links and they differ, the import stops. A unique normalized URL can match a contact without a board ID. A shared name alone cannot. Unmatched contacts stay in the workspace.
 
 The external stage appears next to the match method. A confirmed sent message is a review candidate when the local sales stage is New or Unreviewed and a matched board record is still New. The operator decides whether to update the sales stage. No outbound requests go to a CRM or email provider. This version leaves the original board snapshot unchanged.
 
